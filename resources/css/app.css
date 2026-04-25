@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Alpine.js cloak — hides elements until Alpine initializes */
+[x-cloak] {
+    display: none !important;
+}
+
+/* ==========================================
+   DATATABLES — Brand Color Overrides
+   ========================================== */
+.dataTable-wrapper .dataTable-input {
+    border: 1px solid #e7cfb3;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.875rem;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    background-color: #faf7f4;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+}
+.dataTable-wrapper .dataTable-input:focus {
+    border-color: #84240c;
+    box-shadow: 0 0 0 3px rgba(132, 36, 12, 0.15);
+}
+.dataTable-wrapper .dataTable-selector {
+    border: 1px solid #e7cfb3;
+    border-radius: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.875rem;
+    font-family: 'Poppins', sans-serif;
+    background-color: #faf7f4;
+    outline: none;
+}
+.dataTable-wrapper .dataTable-top {
+    padding: 0.75rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.dataTable-wrapper .dataTable-bottom {
+    padding: 0.75rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.dataTable-wrapper .dataTable-info {
+    font-size: 0.8rem;
+    color: #563232;
+    font-family: 'Poppins', sans-serif;
+}
+.dataTable-wrapper .dataTable-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+}
+.dataTable-wrapper .dataTable-pagination li a {
+    border-radius: 0.375rem;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.8rem;
+    color: #84240c;
+    font-family: 'Poppins', sans-serif;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+    display: inline-block;
+}
+.dataTable-wrapper .dataTable-pagination li.active a {
+    background-color: #84240c;
+    color: #fff;
+    border-color: #84240c;
+}
+.dataTable-wrapper .dataTable-pagination li a:hover:not([disabled]) {
+    background-color: #fec18b;
+    color: #563232;
+    border-color: #da6d42;
+}
+.dataTable-wrapper .dataTable-sorter::before,
+.dataTable-wrapper .dataTable-sorter::after {
+    border-bottom-color: #da6d42;
+    border-top-color: #da6d42;
+}
+
+/* ==========================================
+   DATATABLES — Mobile Layout
+   ========================================== */
+@media (max-width: 640px) {
+    .dataTable-wrapper .dataTable-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .dataTable-wrapper .dataTable-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .dataTable-wrapper .dataTable-selector {
+        width: auto;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE TABLE — Scrollable hint on mobile
+   ========================================== */
+.table-scroll-hint {
+    position: relative;
+}
+.table-scroll-hint::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 2.5rem;
+    background: linear-gradient(to right, transparent, rgba(231, 207, 179, 0.6));
+    pointer-events: none;
+    border-radius: 0 0.75rem 0.75rem 0;
+}
+@media (min-width: 1024px) {
+    .table-scroll-hint::after { display: none; }
+}
+
+/* ==========================================
+   MOBILE FORM IMPROVEMENTS
+   ========================================== */
+@media (max-width: 640px) {
+    input[type="date"],
+    input[type="number"],
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+        font-size: 16px; /* prevents iOS zoom on focus */
+    }
+}
